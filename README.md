@@ -291,7 +291,7 @@ The analyzer runs synchronously with local rule packs. The fingerprinter reads o
 ### Analyzer
 
 ```text
-humanizer-lint (--file <path> | --stdin | <files...>) [--lang auto|universal|<ISO-639-1>] [--profile <path>] [--domain auto|prose|copywriting|code|ui] [--no-domain-lint] [--allow <phrases>] [--min-score <0-100>] [--config <path>] [--no-config] [--format human|json|sarif|github] [--json]
+humanizer-lint (--file <path> | --stdin | <files...>) [--lang auto|universal|<ISO-639-1>] [--profile <path>] [--domain auto|prose|copywriting|code|ui] [--no-domain-lint] [--allow <phrases>] [--min-score <0-100>] [--config <path>] [--no-config] [--format human|json|sarif|github] [--json] [--fix [--fix-write] | --loop [--fix-write]]
 ```
 
 | Option | Required | Description |
@@ -312,6 +312,9 @@ humanizer-lint (--file <path> | --stdin | <files...>) [--lang auto|universal|<IS
 | `--json` | No | Print JSON only. Without it, print the terminal report. |
 | `--brief` | No | With `--json`, emit compact findings with complete matches, targets, and rhythm/final gate status. The size goal is ≤40% of full JSON in typical cases, not a hard cap; long matches can exceed it. Suppressed entries retain type, rule ID, location, offsets, directive, match and source scope; full JSON adds their severity, line/column and remediation fields, plus all four gate blocks. |
 | `--delivery-gate` | No | Print the four-block delivery report. |
+| `--fix` | No | Dry-run mechanical fixes: apply literal `suggestedReplacement` values only to `match` findings, print a JSON report of applied, skipped and remaining findings, and leave files untouched. |
+| `--fix-write` | No | With `--fix` or `--loop`, write the result back to file inputs atomically, keeping the original line endings. Requires file input; `--stdin` is dry-run only. |
+| `--loop` | No | Run analyze-fix-reanalyze in one process, at most three iterations, stopping at the best score. Writes only with `--fix-write`. |
 | `--help` | No | Print command usage. |
 
 Choose exactly one input mode: `--file`, `--stdin`, or one or more positional paths. Positional paths support `*`, `?`, and `**` glob patterns; quote patterns when the shell should not expand them. Multi-file JSON output is an array of `{file, result}` objects; single-file output remains a single result object. An unmatched pattern is an error.
@@ -321,6 +324,10 @@ Statistical rhythm gates are skipped below eight sentences regardless of word co
 An ignore directive on a line by itself suppresses the next nonblank line: `<!-- humanizer-ignore -->`, `// humanizer-ignore`, or `/* humanizer-ignore */`. A standalone `<!-- humanizer-ignore-file -->` suppresses the file only within its first 10 physical lines (including optional frontmatter). Directives inside fenced examples are not active. Simple prose can end in `<!-- humanizer-ignore -->`; a comment-only `//` line can end in `// humanizer-ignore` or `/* humanizer-ignore */`. These same-line forms are conservative heuristics, not a language parser; use standalone directives for complex syntax.
 
 Offsets use JavaScript UTF-16 indices into the original input. `sourceScope: match` identifies a direct match; `sentence-range` and `document-excerpt` identify diagnostic context, not text to replace mechanically.
+
+### Fix mode
+
+`humanizer-lint --file draft.md --fix` prints a JSON plan of mechanical fixes and changes nothing; add `--fix-write` to apply them. Only findings with `sourceScope: match` and a literal `suggestedReplacement` are eligible: stale offsets, overlapping ranges, suppressed or allowlisted findings, quoted spans, inline code and fenced code are skipped with a reason. Before writing, `preserve-check` must still find every number, date, URL, quote and code block; a mismatch aborts that file and names the suspect findings. `--loop` repeats the cycle in one process for at most three iterations and stops at the best score, and `--fix-write` requires a file input.
 
 For JavaScript/TypeScript or MDX input containing backticks, ignore directives are disabled conservatively; `ignoreWarning` (JSON) or a CLI warning reports this. This avoids mistaking template contents for directives without adding a parser dependency.
 

@@ -12,6 +12,7 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 - Add the Yarkr badge and an install-with-Yarkr section to the README.
 - Add 17 Indonesian and 15 English curated slop rules (ID058–ID075, EN061–EN077), each with a red-first fixture in `evals/cases`; the README rule-count table is generated from the packs.
 - Extend the development corpus with eight multi-genre synthetic AI documents and regenerate `benchmark/eval-baseline.json`; the AI subset is now 7/7 FAIL in both languages, raising the published TPR Wilson lower bound from 43.9% to 64.6%.
+- Add `--fix` and `--loop`: mechanical fixes for literal `match`-scope replacements only, gated by stale-offset, overlap, exemption, protected-region and preserve-check checks; dry-run by default, atomic writes with `--fix-write`, and a one-process analyze-fix-reanalyze cycle capped at three iterations.
 
 ### Changed
 

@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 
 import { createAnalyzer } from './core/analyzer-core.mjs';
 import { calculateMetrics } from './utils/metrics.mjs';
+import { fixFiles } from './fix.mjs';
 
 const projectRoot = '..';
 const projectFileUrl = (...segments) => new URL([projectRoot, ...segments].join('/'), import.meta.url);
@@ -269,13 +270,16 @@ export async function runAnalyzeCli(argv, io = {}) {
         json: { type: 'boolean' },
         brief: { type: 'boolean' },
         'delivery-gate': { type: 'boolean' },
+        fix: { type: 'boolean' },
+        'fix-write': { type: 'boolean' },
+        loop: { type: 'boolean' },
         help: { type: 'boolean' },
       },
       strict: true,
       allowPositionals: true,
     });
     if (values.help) {
-      stdout('Usage: humanizer-lint (--file <path> | --stdin | <files...>) [--stdin-filename <name>] [--lang auto|universal|<ISO-639-1>] [--profile <path>] [--allow <phrases>] [--min-score <0-100>] [--domain auto|prose|copywriting|code|ui] [--no-domain-lint] [--no-ignore] [--config <path>] [--no-config] [--format human|json|sarif|github] [--json] [--brief] [--delivery-gate]\n');
+      stdout('Usage: humanizer-lint (--file <path> | --stdin | <files...>) [--stdin-filename <name>] [--lang auto|universal|<ISO-639-1>] [--profile <path>] [--allow <phrases>] [--min-score <0-100>] [--domain auto|prose|copywriting|code|ui] [--no-domain-lint] [--no-ignore] [--config <path>] [--no-config] [--format human|json|sarif|github] [--json] [--brief] [--delivery-gate] [--fix [--fix-write] | --loop [--fix-write]]\n');
       return 0;
     }
     if ((values.stdin && (values.file || positionals.length)) || (values.file && positionals.length) || (!values.stdin && !values.file && !positionals.length)) throw new Error('Choose exactly one input: --file, file paths, or --stdin');
@@ -283,6 +287,10 @@ export async function runAnalyzeCli(argv, io = {}) {
     const format = values.format ?? (values.json ? 'json' : 'human');
     if (!['human', 'json', 'sarif', 'github'].includes(format)) throw new Error('--format must be human, json, sarif, or github');
     if (values.brief && format !== 'json') throw new Error('--brief requires JSON format');
+    if (values.fix && values.loop) throw new Error('Choose one of --fix or --loop');
+    if (values['fix-write'] && !values.fix && !values.loop) throw new Error('--fix-write requires --fix or --loop');
+    if ((values.fix || values.loop) && (format === 'sarif' || format === 'github')) throw new Error('--fix and --loop support only human or JSON output');
+    if (values['fix-write'] && values.stdin) throw new Error('--fix-write requires file input; --stdin is dry-run only');
     if (values['stdin-filename'] !== undefined && (!values.stdin || !values['stdin-filename'].trim())) throw new Error('--stdin-filename requires --stdin and a nonempty name');
     if (values.stdin && io.stdin == null && process.stdin.isTTY) throw new Error('--stdin requires piped input');
     if (values.config !== undefined && values['no-config']) throw new Error('Cannot combine --config and --no-config');
@@ -328,6 +336,13 @@ export async function runAnalyzeCli(argv, io = {}) {
     }
 
     const files = values.stdin ? [null] : [...new Set((await Promise.all((values.file ? [values.file] : positionals).map(expandFilePattern))).flat())];
+    if (values.fix || values.loop) {
+      const analyze = (text, file) => analyzeText(text, { language: effectiveLang, profile, sourcePath: file ?? values['stdin-filename'], domain: effectiveNoDomainLint ? 'prose' : effectiveDomain, allowlist: effectiveAllow, noIgnore: values['no-ignore'] });
+      const rulesFor = (report) => RULES[report.rulePack] ?? RULES[report.language] ?? RULES.en;
+      const summary = await fixFiles(files.filter(Boolean), { analyze, rulesFor, write: Boolean(values['fix-write']), loop: Boolean(values.loop), stdinText: values.stdin ? await stdin() : null });
+      stdout(`${JSON.stringify(summary, null, 2)}\n`);
+      return summary.exitCode;
+    }
     const reports = [];
     for (const file of files) {
       const text = file ? await fs.readFile(file, 'utf8') : await stdin();

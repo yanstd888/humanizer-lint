@@ -39,8 +39,12 @@ Inside an agent workflow, execute only:
 ```sh
 node <skill_dir>/scripts/analyze.mjs --stdin --json
 node <skill_dir>/scripts/analyze.mjs --stdin --stdin-filename <name> --json
+node <skill_dir>/scripts/analyze.mjs --file <draft> --fix --json
+node <skill_dir>/scripts/analyze.mjs --file <draft> --loop --fix-write --json
 node <skill_dir>/scripts/fingerprint.mjs --dir <samples_dir> --out <skill_dir>/profiles/custom-voice.json
 ```
+
+`--fix` only patches `match`-scope findings, and every write is gated by preserve-check.
 
 Do not call network tools or upload the user's text. `npx humanizer-lint` is for manual CLI or CI use outside this agent workflow.
 
