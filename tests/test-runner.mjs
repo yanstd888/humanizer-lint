@@ -613,7 +613,7 @@ test('production scripts use only approved built-ins and forbidden APIs are abse
   for (const file of files) {
     if (path.basename(file) === 'docs-snapshot.mjs') continue; // Documentation verifier invokes the CLI; the runtime never imports it.
     const source = await readFile(file, 'utf8');
-    assert.doesNotMatch(source, /child_process|\beval\s*\(|\bFunction\s*\(|\bfetch\s*\(/, file);
+    assert.doesNotMatch(source, /child_process|\beval\s*\(|\bFunction\s*\(|\bfetch\s*\(|\bhttps?\.request\b|XMLHttpRequest|\bWebSocket\b/, file);
     for (const match of source.matchAll(/from\s+['"](node:[^'"]+)['"]/g)) {
       assert.ok(allowed.has(match[1]), `${file} imports ${match[1]}`);
     }
