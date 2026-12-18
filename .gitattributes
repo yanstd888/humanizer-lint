@@ -1,3 +1,4 @@
 # Evaluation baselines embed exact corpus text across platforms.
 benchmark/corpus/**/*.txt text eol=lf
+benchmark/corpus/**/*.md text eol=lf
 tests/fixtures/eval-mini/corpus/**/*.txt text eol=lf
