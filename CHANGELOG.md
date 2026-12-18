@@ -2,6 +2,26 @@
 
 The output schema is stable at `schemaVersion: 1`; new fields are additive and existing fields keep their meaning. Experimental behavior is not covered by this promise: rhythm statistics are skipped below eight sentences, and experimental rhythm diagnostics (uncalibrated thresholds) may change between releases.
 
+## [Unreleased]
+
+### Added
+
+- Add a rule-pack invariant test that rejects any pattern or editorial entry duplicated across the eight language packs. The audit found no exact duplicates; the two near-duplicates (EN/ID list pattern differing by `and`/`dan`, ES `en conclusión` vs FR `en conclusion`) are language-specific and were deliberately not unified because doing so would change findings.
+- Add a cross-process determinism regression: the same benchmark document is analyzed twice in separate CLI processes and the full JSON reports must be deep-equal, with a static guard against wall-clock or random sources in the analyzer core and utilities.
+- Add a performance guard for 12 KB and 1 MB inputs that prints every measured duration and fails only past twice the nominal 1 s / 5 s budgets.
+- Add the Yarkr badge and an install-with-Yarkr section to the README.
+
+### Changed
+
+- Rename the `build:demo` script to `build:pages` and document that the demo and consistency suites skip, rather than fail, until the pages are built.
+- Forbid `http.request`, `https.request`, `XMLHttpRequest` and `WebSocket` in production scripts, alongside the existing `fetch` ban.
+- Record the packed-tarball smoke test (both bins run from an empty folder) and the rerun outcomes of the Codex sandbox and Claude Code host cases in `evals/RESULTS.md`; both agent cases remain unverified.
+- Bump GitHub Actions: checkout 7.0.1, setup-node 7.2.0, and CodeQL init/analyze 4.39.6 together so both CodeQL steps keep the same version.
+
+### Fixed
+
+- Skip build-dependent demo and consistency tests with `build demo dulu lewat npm run build:pages` when `.pages-dist` is absent, and add a preflight regression that runs both suites in a copy without the artifact. A direct run on a fresh clone previously died with ENOENT and looked like an analyzer defect.
+
 ## [1.6.0] - 2026-11-07
 
 ### Added
