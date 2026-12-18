@@ -37,6 +37,7 @@ await import(projectModule('tests', 'cli-config-test.mjs'));
 await import(projectModule('tests', 'preserve-check-test.mjs'));
 await import(projectModule('tests', 'deterministic-compression-test.mjs'));
 await import(projectModule('tests', 'determinism-test.mjs'));
+await import(projectModule('tests', 'perf-guard-test.mjs'));
 
 let rootPath = decodeURIComponent(projectModule().pathname);
 if (/^\/[A-Za-z]:/.test(rootPath)) rootPath = rootPath.slice(1);
