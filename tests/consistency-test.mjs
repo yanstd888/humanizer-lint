@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const pagesArtifactSkip = await access(path.join(root, '.pages-dist')).then(() => false, () => 'build demo dulu lewat npm run build:pages');
 const read = (file) => readFile(path.join(root, file), 'utf8').then((text) => text.replace(/\r\n/g, '\n'));
 
-test('canonical product position, version and experimental scope stay synchronized', async () => {
+test('canonical product position, version and experimental scope stay synchronized', { skip: pagesArtifactSkip }, async () => {
   const [canonical, manifest, skill, readme, source, llms, full, built, skillsConfig, indonesianPage] = await Promise.all([
     read('meta/canonical.json').then(JSON.parse), read('package.json').then(JSON.parse),
     read('SKILL.md'), read('README.md'), read('demo/index.html'),

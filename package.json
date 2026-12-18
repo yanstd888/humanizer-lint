@@ -26,9 +26,9 @@
   ],
   "scripts": {
     "test:core": "node tests/test-runner.mjs",
-    "test:demo": "node demo/build.mjs && node tests/demo-test.mjs && node tests/consistency-test.mjs && node tests/locales-test.mjs",
+    "test:demo": "npm run build:pages && node tests/demo-test.mjs && node tests/consistency-test.mjs && node tests/locales-test.mjs && node tests/pages-preflight-test.mjs",
     "test": "npm run test:core && npm run test:demo && node scripts/docs-snapshot.mjs --check",
-    "build:demo": "node demo/build.mjs",
+    "build:pages": "node demo/build.mjs",
     "benchmark": "node scripts/benchmark.mjs --table",
     "eval": "node scripts/eval.mjs",
     "mine-patterns": "node scripts/mine-patterns.mjs"

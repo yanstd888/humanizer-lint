@@ -27,6 +27,8 @@ const { runBenchmark } = await import(projectModule('scripts', 'benchmark.mjs'))
 let rootPath = decodeURIComponent(projectModule().pathname);
 if (/^\/[A-Za-z]:/.test(rootPath)) rootPath = rootPath.slice(1);
 const root = path.resolve(rootPath);
+const pagesDist = path.join(root, '.pages-dist');
+const pagesArtifactSkip = await access(pagesDist).then(() => false, () => 'build demo dulu lewat npm run build:pages');
 const fixture = async (name) => readFile(path.join(root, 'tests', 'fixtures', name), 'utf8');
 const sourceFile = async (...segments) => (await readFile(path.join(root, ...segments), 'utf8')).replaceAll(String.fromCharCode(13), '');
 async function sourceMjsFiles(directory = root) {
@@ -92,7 +94,7 @@ test('narrow headers reserve the full brand width and allow the language picker 
   assert.match(css, /h1,h2\{[^}]*overflow-wrap:anywhere/);
 });
 
-test('security badges disclose the dated audit snapshot and Socket commit', async () => {
+test('security badges disclose the dated audit snapshot and Socket commit', { skip: pagesArtifactSkip }, async () => {
   const html = await sourceFile('.pages-dist', 'index.html');
   assert.match(html, /data-i18n="securityAuditSnapshot"/);
   for (const lang of ['en', 'id', 'es', 'ms', 'fr', 'de', 'pt', 'zh']) {
@@ -136,7 +138,7 @@ test('static sample buttons and language examples remain discoverable', async ()
   assert.match(index, /Experimental rhythm diagnostics via/);
 });
 
-test('self-hosted fonts ship their license notices in the built site', async () => {
+test('self-hosted fonts ship their license notices in the built site', { skip: pagesArtifactSkip }, async () => {
   const license = await sourceFile('demo', 'public', 'fonts', 'OFL.txt');
   for (const name of ['The Inter Project Authors', 'The Fraunces Project Authors', 'The JetBrains Mono Project Authors']) assert.ok(license.includes(name), name);
   assert.equal((license.match(/SIL OPEN FONT LICENSE Version 1\.1/gu) ?? []).length, 3);
@@ -220,7 +222,7 @@ test('demo chrome has complete eight-language copy and official domain metadata'
   assert.match(index, /href="https:\/\/t\.me\/aiclub_id" target="_blank" rel="noopener noreferrer">Telegram/);
 });
 
-test('Pages build prevents the full technical SEO, security, and accessibility audit set from regressing', async () => {
+test('Pages build prevents the full technical SEO, security, and accessibility audit set from regressing', { skip: pagesArtifactSkip }, async () => {
   const dist = path.join(root, '.pages-dist');
   const index = await readFile(path.join(dist, 'index.html'), 'utf8');
   const headers = await readFile(path.join(dist, '_headers'), 'utf8');
@@ -340,7 +342,7 @@ test('header and footer preserve navigation and mobile menu', async () => {
   assert.match(html, /class="footer-brand"/);
 });
 
-test('source and built body contain no unresolved template placeholders', async () => {
+test('source and built body contain no unresolved template placeholders', { skip: pagesArtifactSkip }, async () => {
   for (const name of ['demo/index.html', '.pages-dist/index.html']) {
     const html = await readFile(projectModule(...name.split('/')), 'utf8');
     assert.doesNotMatch(html.slice(html.indexOf('<body')), /\{\{[A-Za-z0-9]+\}\}/);

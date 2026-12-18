@@ -186,7 +186,7 @@ humanizer-lint --help
 humanizer-fingerprint --help
 ```
 
-No dependency installation or build step is required.
+No dependency installation is required. `npm test` builds the demo pages before running the demo and consistency suites; to run those suites directly on a fresh clone, run `npm run build:pages` first, otherwise the build-dependent tests are skipped with a message naming that command instead of failing with ENOENT.
 
 <!-- yarkr:install:start -->
 ## Install with Yarkr
