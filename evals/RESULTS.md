@@ -47,3 +47,11 @@ A read-only Codex `gpt-5.6-terra` session received the skill, five drafts, and a
 In a separate blinded model classification of the skill metadata, 12 positive and 10 negative requests matched the expected selection (22/22). This is not an end-to-end skills.sh or agent discovery test, nor a population accuracy estimate.
 
 Raw local transcripts and follow-up probes are kept outside the repository in the Hermes scratch directory. End-to-end agent tool execution and real skill discovery remain unverified. Claude Code validated the plugin manifest and listed the skill during initialization, but its model request returned HTTP 404; Cursor's plugin runtime and marketplace installation have not been verified.
+
+## Rerun attempts (2026-12-18)
+
+Package smoke test, local and offline: `npm pack` produced `humanizer-lint-1.6.0.tgz`; it installed into an empty temporary folder, and both bins ran from that folder's `node_modules/.bin`. `humanizer-lint --stdin --lang en --json` returned `FAIL` score 70 with 8 findings (exit 1, as documented for FAIL), and `humanizer-fingerprint --help` exited 0. This shows the packed tarball is installable and resolves its rule packs relative to the installed bin, not the working directory.
+
+Codex sandbox file-access case, rerun with `codex exec -s read-only -C <repo> "Read README.md ..."`: the session stopped before any model or sandbox file access with `ERROR: Missing environment variable: private` from a configured hook. File access in the Codex sandbox remains unverified on this machine.
+
+Claude Code host case, rerun with `claude -p "Reply with exactly OK ..."`: the request failed with `[claude-code:unrecognized_model] {"model":"Claude[1m]","query_source":"sdk"}` and `API Error: 400 could not resolve model: Claude`. The earlier HTTP 404 was not reproduced, but the configured route still cannot resolve a model, so agent discovery and end-to-end execution remain unverified.
