@@ -134,3 +134,21 @@ test('optional rule metadata does not change analysis', async () => {
   assert.equal(marked.status, base.status);
   assert.deepEqual(marked.violations, base.violations);
 });
+
+test('language rule packs keep one home per phrase', async () => {
+  const codes = ['en', 'id', 'es', 'ms', 'fr', 'de', 'pt', 'zh'];
+  const owners = new Map();
+  const claim = (key, owner) => {
+    const previous = owners.get(key);
+    assert.equal(previous, undefined, `${key} appears in both ${previous} and ${owner}`);
+    owners.set(key, owner);
+  };
+  for (const code of codes) {
+    const pack = await read('rules', `${code}-slop.json`);
+    for (const rule of pack.patterns) claim(`pattern:${rule.pattern}`, code);
+    for (const [section, entries] of Object.entries(pack.editorial ?? {})) {
+      if (!Array.isArray(entries)) continue;
+      for (const entry of entries) claim(`editorial:${section}:${JSON.stringify(entry)}`, code);
+    }
+  }
+});
