@@ -38,6 +38,7 @@ await import(projectModule('tests', 'preserve-check-test.mjs'));
 await import(projectModule('tests', 'deterministic-compression-test.mjs'));
 await import(projectModule('tests', 'determinism-test.mjs'));
 await import(projectModule('tests', 'perf-guard-test.mjs'));
+await import(projectModule('tests', 'pack-fixtures-test.mjs'));
 
 let rootPath = decodeURIComponent(projectModule().pathname);
 if (/^\/[A-Za-z]:/.test(rootPath)) rootPath = rootPath.slice(1);
@@ -72,6 +73,7 @@ test('documentation snapshot rejects stale and unknown generated blocks', async 
       readme.replace('"score": 100,', '"score": 99,'),
       readme.replace(/\*\*Before — FAIL, score (\d+):\*\*/, (_, score) => `**Before — FAIL, score ${Number(score) + 1}:**`),
       readme.replace('**After — SKIP, score 100:**', '**After — SKIP, score 99:**'),
+      readme.replace(/(\| \*\*Total\*\* \| \*\*)(\d+)(\*\* \|)/u, (match, before, total, after) => `${before}${Number(total) + 1}${after}`),
     ]) {
       await writeFile(file, modified);
       assert.notEqual(check().status, 0, 'unexpected or stale block must fail');

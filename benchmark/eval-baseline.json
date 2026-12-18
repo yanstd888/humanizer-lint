@@ -1,8 +1,8 @@
 {
   "aggregate": {
-    "n": 60,
+    "n": 68,
     "confusion": {
-      "tp": 6,
+      "tp": 14,
       "fn": 0,
       "fp": 43,
       "tn": 11,
@@ -10,23 +10,23 @@
     },
     "tpr": 1,
     "fpr": 0.796296,
-    "precision": 0.122449,
-    "f1": 0.218182,
+    "precision": 0.245614,
+    "f1": 0.394366,
     "tprWilson95": [
-      0.609666,
+      0.784689,
       1
     ],
     "fprWilson95": [
       0.670977,
       0.882259
     ],
-    "auc": 0.421296,
+    "auc": 0.716931,
     "scores": {
       "ai": {
-        "n": 6,
-        "median": 86,
-        "p10": 81,
-        "p90": 89.5
+        "n": 14,
+        "median": 66,
+        "p10": 38.9,
+        "p90": 86.7
       },
       "human": {
         "n": 54,
@@ -38,9 +38,9 @@
   },
   "byLanguageSplit": {
     "en:dev": {
-      "n": 31,
+      "n": 35,
       "confusion": {
-        "tp": 3,
+        "tp": 7,
         "fn": 0,
         "fp": 21,
         "tn": 7,
@@ -48,23 +48,23 @@
       },
       "tpr": 1,
       "fpr": 0.75,
-      "precision": 0.125,
-      "f1": 0.222222,
+      "precision": 0.25,
+      "f1": 0.4,
       "tprWilson95": [
-        0.438503,
+        0.64567,
         1
       ],
       "fprWilson95": [
         0.566443,
         0.873235
       ],
-      "auc": 0.440476,
+      "auc": 0.719388,
       "scores": {
         "ai": {
-          "n": 3,
-          "median": 86,
-          "p10": 86,
-          "p90": 90.8
+          "n": 7,
+          "median": 70,
+          "p10": 45.2,
+          "p90": 88.4
         },
         "human": {
           "n": 28,
@@ -75,9 +75,9 @@
       }
     },
     "id:dev": {
-      "n": 29,
+      "n": 33,
       "confusion": {
-        "tp": 3,
+        "tp": 7,
         "fn": 0,
         "fp": 22,
         "tn": 4,
@@ -85,23 +85,23 @@
       },
       "tpr": 1,
       "fpr": 0.846154,
-      "precision": 0.12,
-      "f1": 0.214286,
+      "precision": 0.241379,
+      "f1": 0.388889,
       "tprWilson95": [
-        0.438503,
+        0.64567,
         1
       ],
       "fprWilson95": [
         0.664688,
         0.9385
       ],
-      "auc": 0.384615,
+      "auc": 0.71978,
       "scores": {
         "ai": {
-          "n": 3,
-          "median": 86,
-          "p10": 78,
-          "p90": 86.8
+          "n": 7,
+          "median": 56,
+          "p10": 36.8,
+          "p90": 86.4
         },
         "human": {
           "n": 26,
@@ -118,30 +118,33 @@
       "genre": "blog-opinion",
       "split": "dev",
       "adversarial": "none",
-      "n": 4,
+      "n": 5,
       "confusion": {
-        "tp": 0,
+        "tp": 1,
         "fn": 0,
         "fp": 2,
         "tn": 2,
         "skipped": 0
       },
-      "tpr": null,
+      "tpr": 1,
       "fpr": 0.5,
-      "precision": 0,
-      "f1": 0,
-      "tprWilson95": null,
+      "precision": 0.333333,
+      "f1": 0.5,
+      "tprWilson95": [
+        0.206549,
+        1
+      ],
       "fprWilson95": [
         0.150039,
         0.849961
       ],
-      "auc": null,
+      "auc": 1,
       "scores": {
         "ai": {
-          "n": 0,
-          "median": null,
-          "p10": null,
-          "p90": null
+          "n": 1,
+          "median": 70,
+          "p10": 70,
+          "p90": 70
         },
         "human": {
           "n": 4,
@@ -156,9 +159,9 @@
       "genre": "email-chat",
       "split": "dev",
       "adversarial": "none",
-      "n": 3,
+      "n": 4,
       "confusion": {
-        "tp": 3,
+        "tp": 4,
         "fn": 0,
         "fp": 0,
         "tn": 0,
@@ -169,17 +172,17 @@
       "precision": 1,
       "f1": 1,
       "tprWilson95": [
-        0.438503,
+        0.510109,
         1
       ],
       "fprWilson95": null,
       "auc": null,
       "scores": {
         "ai": {
-          "n": 3,
+          "n": 4,
           "median": 86,
-          "p10": 86,
-          "p90": 90.8
+          "p10": 69.2,
+          "p90": 90.2
         },
         "human": {
           "n": 0,
@@ -229,6 +232,44 @@
     },
     {
       "lang": "en",
+      "genre": "marketing",
+      "split": "dev",
+      "adversarial": "none",
+      "n": 1,
+      "confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "skipped": 0
+      },
+      "tpr": 1,
+      "fpr": null,
+      "precision": 1,
+      "f1": 1,
+      "tprWilson95": [
+        0.206549,
+        1
+      ],
+      "fprWilson95": null,
+      "auc": null,
+      "scores": {
+        "ai": {
+          "n": 1,
+          "median": 48,
+          "p10": 48,
+          "p90": 48
+        },
+        "human": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null
+        }
+      }
+    },
+    {
+      "lang": "en",
       "genre": "news",
       "split": "dev",
       "adversarial": "none",
@@ -270,30 +311,33 @@
       "genre": "technical-doc",
       "split": "dev",
       "adversarial": "none",
-      "n": 10,
+      "n": 11,
       "confusion": {
-        "tp": 0,
+        "tp": 1,
         "fn": 0,
         "fp": 9,
         "tn": 1,
         "skipped": 0
       },
-      "tpr": null,
+      "tpr": 1,
       "fpr": 0.9,
-      "precision": 0,
-      "f1": 0,
-      "tprWilson95": null,
+      "precision": 0.1,
+      "f1": 0.181818,
+      "tprWilson95": [
+        0.206549,
+        1
+      ],
       "fprWilson95": [
         0.59585,
         0.982124
       ],
-      "auc": null,
+      "auc": 0.9,
       "scores": {
         "ai": {
-          "n": 0,
-          "median": null,
-          "p10": null,
-          "p90": null
+          "n": 1,
+          "median": 41,
+          "p10": 41,
+          "p90": 41
         },
         "human": {
           "n": 10,
@@ -343,12 +387,12 @@
     },
     {
       "lang": "id",
-      "genre": "email-chat",
+      "genre": "blog-opinion",
       "split": "dev",
       "adversarial": "none",
-      "n": 3,
+      "n": 1,
       "confusion": {
-        "tp": 3,
+        "tp": 1,
         "fn": 0,
         "fp": 0,
         "tn": 0,
@@ -359,17 +403,55 @@
       "precision": 1,
       "f1": 1,
       "tprWilson95": [
-        0.438503,
+        0.206549,
         1
       ],
       "fprWilson95": null,
       "auc": null,
       "scores": {
         "ai": {
-          "n": 3,
-          "median": 86,
-          "p10": 78,
-          "p90": 86.8
+          "n": 1,
+          "median": 35,
+          "p10": 35,
+          "p90": 35
+        },
+        "human": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null
+        }
+      }
+    },
+    {
+      "lang": "id",
+      "genre": "email-chat",
+      "split": "dev",
+      "adversarial": "none",
+      "n": 4,
+      "confusion": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "skipped": 0
+      },
+      "tpr": 1,
+      "fpr": null,
+      "precision": 1,
+      "f1": 1,
+      "tprWilson95": [
+        0.510109,
+        1
+      ],
+      "fprWilson95": null,
+      "auc": null,
+      "scores": {
+        "ai": {
+          "n": 4,
+          "median": 81,
+          "p10": 62,
+          "p90": 86.7
         },
         "human": {
           "n": 0,
@@ -419,6 +501,44 @@
     },
     {
       "lang": "id",
+      "genre": "marketing",
+      "split": "dev",
+      "adversarial": "none",
+      "n": 1,
+      "confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "skipped": 0
+      },
+      "tpr": 1,
+      "fpr": null,
+      "precision": 1,
+      "f1": 1,
+      "tprWilson95": [
+        0.206549,
+        1
+      ],
+      "fprWilson95": null,
+      "auc": null,
+      "scores": {
+        "ai": {
+          "n": 1,
+          "median": 50,
+          "p10": 50,
+          "p90": 50
+        },
+        "human": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null
+        }
+      }
+    },
+    {
+      "lang": "id",
       "genre": "news",
       "split": "dev",
       "adversarial": "none",
@@ -460,30 +580,33 @@
       "genre": "technical-doc",
       "split": "dev",
       "adversarial": "none",
-      "n": 3,
+      "n": 4,
       "confusion": {
-        "tp": 0,
+        "tp": 1,
         "fn": 0,
         "fp": 3,
         "tn": 0,
         "skipped": 0
       },
-      "tpr": null,
+      "tpr": 1,
       "fpr": 1,
-      "precision": 0,
-      "f1": 0,
-      "tprWilson95": null,
+      "precision": 0.25,
+      "f1": 0.4,
+      "tprWilson95": [
+        0.206549,
+        1
+      ],
       "fprWilson95": [
         0.438503,
         1
       ],
-      "auc": null,
+      "auc": 1,
       "scores": {
         "ai": {
-          "n": 0,
-          "median": null,
-          "p10": null,
-          "p90": null
+          "n": 1,
+          "median": 38,
+          "p10": 38,
+          "p90": 38
         },
         "human": {
           "n": 3,
@@ -496,14 +619,144 @@
   ],
   "rules": [
     {
+      "ruleId": "EN001",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN003",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN006",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN007",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN008",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN012",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN013",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN015",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN016",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN017",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN018",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN019",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN020",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN022",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN023",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN024",
+      "human": 0,
+      "ai": 3
+    },
+    {
       "ruleId": "EN025",
       "human": 1,
-      "ai": 0
+      "ai": 3
+    },
+    {
+      "ruleId": "EN026",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN028",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN029",
+      "human": 0,
+      "ai": 1
     },
     {
       "ruleId": "EN030",
       "human": 1,
-      "ai": 0
+      "ai": 2
+    },
+    {
+      "ruleId": "EN031",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN032",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN033",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN034",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN035",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN037",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN039",
+      "human": 0,
+      "ai": 1
     },
     {
       "ruleId": "EN041",
@@ -516,14 +769,104 @@
       "ai": 0
     },
     {
+      "ruleId": "EN047",
+      "human": 0,
+      "ai": 1
+    },
+    {
       "ruleId": "EN049",
       "human": 1,
       "ai": 0
     },
     {
+      "ruleId": "EN055",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN056",
+      "human": 0,
+      "ai": 1
+    },
+    {
       "ruleId": "EN058",
       "human": 7,
       "ai": 0
+    },
+    {
+      "ruleId": "EN061",
+      "human": 0,
+      "ai": 4
+    },
+    {
+      "ruleId": "EN062",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN063",
+      "human": 0,
+      "ai": 4
+    },
+    {
+      "ruleId": "EN064",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN065",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN067",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN068",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN069",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN070",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN071",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "EN072",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN074",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN075",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "EN076",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "EN077",
+      "human": 0,
+      "ai": 3
     },
     {
       "ruleId": "EXCESSIVE_NOMINALIZATION",
@@ -536,24 +879,104 @@
       "ai": 2
     },
     {
+      "ruleId": "ID001",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID003",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID005",
+      "human": 0,
+      "ai": 1
+    },
+    {
       "ruleId": "ID008",
       "human": 1,
       "ai": 0
     },
     {
+      "ruleId": "ID014",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID020",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID022",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID025",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID026",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID027",
+      "human": 0,
+      "ai": 3
+    },
+    {
       "ruleId": "ID028",
       "human": 1,
-      "ai": 0
+      "ai": 4
+    },
+    {
+      "ruleId": "ID030",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID032",
+      "human": 0,
+      "ai": 1
     },
     {
       "ruleId": "ID033",
       "human": 1,
-      "ai": 0
+      "ai": 2
     },
     {
       "ruleId": "ID034",
       "human": 1,
       "ai": 0
+    },
+    {
+      "ruleId": "ID035",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID039",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID040",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID042",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID043",
+      "human": 0,
+      "ai": 2
     },
     {
       "ruleId": "ID051",
@@ -563,7 +986,72 @@
     {
       "ruleId": "ID052",
       "human": 11,
-      "ai": 0
+      "ai": 1
+    },
+    {
+      "ruleId": "ID058",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID059",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID060",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID061",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID062",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID066",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID068",
+      "human": 0,
+      "ai": 2
+    },
+    {
+      "ruleId": "ID070",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID071",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID072",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "ID073",
+      "human": 0,
+      "ai": 1
+    },
+    {
+      "ruleId": "ID074",
+      "human": 0,
+      "ai": 3
+    },
+    {
+      "ruleId": "ID075",
+      "human": 0,
+      "ai": 1
     },
     {
       "ruleId": "INCONSISTENT_QUOTES",
@@ -573,7 +1061,7 @@
     {
       "ruleId": "LOW_BURSTINESS",
       "human": 25,
-      "ai": 0
+      "ai": 5
     },
     {
       "ruleId": "LOW_ENTROPY_REPETITION",
@@ -588,12 +1076,12 @@
     {
       "ruleId": "MISSING_SENTENCE_RANGE",
       "human": 39,
-      "ai": 6
+      "ai": 13
     },
     {
       "ruleId": "MONOTONOUS_RHYTHM",
       "human": 17,
-      "ai": 4
+      "ai": 9
     },
     {
       "ruleId": "PASSIVE_BLOATING",
@@ -618,7 +1106,7 @@
     {
       "ruleId": "SYMMETRIC_PARAGRAPHS",
       "human": 6,
-      "ai": 0
+      "ai": 2
     },
     {
       "ruleId": "UNIFORM_CLAUSE_STRUCTURE",
@@ -640,6 +1128,70 @@
       "retrievedDate": "2026-11-04",
       "firstPublishedYear": 1962,
       "text": "Along with computing machines a whole new technology is growing.\nUniversities and colleges—even high schools—are teaching courses in\ncomputers. And the computer itself is getting into the teaching business\ntoo. The “teaching machine” is one of the most challenging computer\ndevelopments to come along so far. These mechanical professors range\nfrom simple “programmed” notebooks, such as the Book of Knowledge and\nEncyclopedia Britannica are experimenting with, to complex computerized\nsystems such as that developed by U.S. Industries, Inc., for the Air\nForce and others.\n\nThe computer as a teaching machine immediately raises the question of\nintelligence, and whether or not the computer has any. Debate waxes hot\non this subject; but perhaps one authority was only half joking when he\nsaid that the computer designer’s competition was a unit about the size\nof a grapefruit, using only a tenth of a volt of electricity, with a\nmemory 10,000 times as extensive as any existing electronic computer.\nThis is a brief description of the human brain, of course.\n\nWhen the first computers appeared, those like ENIAC and BINAC, fiction\nwriters and even some science writers had a field day turning the\nmachines into diabolical “brains.” Whether or not the computer really\nthinks remains a controversial question. Some top scientists claim that\nthe computer will eventually be far smarter than its human builder;\nequally reputable authorities are just as sure that no computer will\never have an original thought in its head. Perhaps a safe middle road is\nexpressed with the title of this book; namely that the machine is simply\nan extension of the human brain. A high-speed abacus or slide rule, if\nyou will; accurate and foolproof, but a moron nonetheless.\n"
+    },
+    {
+      "id": "en-ai-blog-r2",
+      "file": "ai/en/en-ai-blog-r2.txt",
+      "lang": "en",
+      "label": "ai",
+      "genre": "blog-opinion",
+      "split": "dev",
+      "wordCount": 166,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "en-ai-blog-r2",
+      "adversarial": "none",
+      "text": "In today's fast-paced digital landscape, engineering teams must delve into a myriad of tools to stay competitive. It is important to note that the real game changer is not the tool itself, but the culture that surrounds it. Moreover, a robust platform fosters seamless collaboration across every department, unlocking valuable insights along the journey.\n\nAt the end of the day, organizations that embrace this paradigm shift will navigate the complexities of modern delivery with ease. That being said, the tip of the iceberg is culture: a world-class team thinks outside the box, moves the needle on reliability, and treats every incident as a learning opportunity. In this article, we will explore how to pave the way for durable change.\n\nThe bottom line is simple: stay tuned, because the future looks bright for teams that shed light on their own blind spots. A double-edged sword? Perhaps. But with that in mind, the first step is low-hanging fruit: measure the pipeline, then improve what the data actually shows.\n"
+    },
+    {
+      "id": "en-ai-email-r2",
+      "file": "ai/en/en-ai-email-r2.txt",
+      "lang": "en",
+      "label": "ai",
+      "genre": "email-chat",
+      "split": "dev",
+      "wordCount": 162,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "en-ai-email-r2",
+      "adversarial": "none",
+      "text": "Subject: Quick update on the rollout\n\nHi team,\n\nI hope this message finds you well. That being said, I wanted to circle back on the rollout and shed light on where we stand. The migration is a double-edged sword: it unlocks better latency, but it also surfaces a myriad of edge cases in the retry path.\n\nWith that in mind, here is the plan. First, we freeze the config until Friday. Second, the on-call engineer will move the needle on flaky tests by triaging the two loudest failures. Finally, we will think outside the box and remove the legacy queue entirely instead of patching it again.\n\nAt the end of the day, I am not saying this will be painless, but the alternative is worse. If you have concerns, do not hesitate to reply. Let's explore the options together on Thursday.\n\nBest regards,\nRina\nP.S. The runbook link is in the ticket; please skim it before Thursday so the review stays short.\n"
+    },
+    {
+      "id": "en-ai-marketing-r2",
+      "file": "ai/en/en-ai-marketing-r2.txt",
+      "lang": "en",
+      "label": "ai",
+      "genre": "marketing",
+      "split": "dev",
+      "wordCount": 165,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "en-ai-marketing-r2",
+      "adversarial": "none",
+      "text": "Unlock the future of workflow automation with our world-class platform! In today's fast-paced world, teams deserve a robust, seamless experience that empowers everyone to do their best work.\n\nOur cutting-edge engine harnesses a myriad of signals to deliver best-in-class results at the forefront of the industry. Whether you are a startup or an enterprise, our holistic approach paves the way for transformative growth. Think outside the box, move the needle, and say goodbye to low-hanging fruit theater: this is a game changer.\n\nBut wait, there is more. With our next-generation insights, you can navigate the complexities of modern operations without breaking a sweat. It is not just about dashboards, it is about a journey toward clarity. That being said, we keep it simple: connect your stack, pick a goal, and let the platform handle the rest.\n\nReady to elevate your workflow? Stay tuned for launch week, and join a myriad of teams already building the future. The future looks bright, and your journey starts today.\n"
+    },
+    {
+      "id": "en-ai-tech-r2",
+      "file": "ai/en/en-ai-tech-r2.md",
+      "lang": "en",
+      "label": "ai",
+      "genre": "technical-doc",
+      "split": "dev",
+      "wordCount": 173,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "en-ai-tech-r2",
+      "adversarial": "none",
+      "text": "# Optimizing Your Deployment Pipeline\n\nIn this article, we will explore a plethora of strategies that can elevate your deployment workflow. In the ever-evolving landscape of software delivery, it is crucial to harness cutting-edge automation while keeping a holistic approach in mind.\n\n## Why It Matters\n\nAt its core, what really matters is speed with safety. A seamless pipeline empowers developers to ship with confidence, and a robust rollback strategy stands as a testament to operational maturity. Furthermore, observability sheds light on the hidden bottlenecks that a myriad of dashboards often obscure.\n\n## Key Steps\n\n- Start with low-hanging fruit: cache dependencies and parallelize test shards.\n- Think outside the box when designing canary gates, but keep the rollback path boring.\n- With that in mind, move the needle by tracking one metric per stage.\n\n## Conclusion\n\nThat being said, no pipeline is perfect. Stay tuned for the next post, where we will delve into cost controls. In conclusion, the future looks bright when teams treat deployment as a product, not a ceremony.\n"
     },
     {
       "id": "en-art-command-line-2020",
@@ -1018,6 +1570,70 @@
       "retrievedDate": "2026-11-05",
       "verifiedHumanNote": "Historical commit c4f7f4e7f800d285b78537043a92b3f00b02763d (2020-10-29T22:29:20Z) predates 2021; https://api.github.com/repos/Automattic/legalmattic/commits/c4f7f4e7f800d285b78537043a92b3f00b02763d",
       "text": "2\\. Your Account\n\nWhere use of our Services requires an account, you agree to provide us with complete and accurate information when you register for an account and keep the information current. This is important because sometimes we may need to send you notable updates (for example, about changes to our Terms of Service or Privacy Policy), or we may want to let you know about and make informed choices in response to legal inquiries or complaints.\n\nYou will be solely responsible and liable for any activity that occurs under your account. You are responsible for keeping your account information up-to-date and for keeping your password secure.\n\nYou are responsible for maintaining the security of your account and any Service-related website, store, or other content, and you are fully responsible for all activities that occur under your account and any other actions taken in connection with our Services. You shall not share or misuse your access credentials. You must immediately notify us of any unauthorized uses of your account, store, or website, or of any other breach of security. We will not be liable for any acts or omissions by you, including any damages of any kind incurred as a result of such acts or omissions.\n\nWhen you create a WordPress.com account, we consider that to be an inquiry about our products and services, which means that we may contact you to share more details about what we have to offer. Don't worry -- if you aren't interested in learning more, you can opt out of the marketing communication, whether it's an email, phone call, or text message.\n"
+    },
+    {
+      "id": "id-ai-blog-r2",
+      "file": "ai/id/id-ai-blog-r2.txt",
+      "lang": "id",
+      "label": "ai",
+      "genre": "blog-opinion",
+      "split": "dev",
+      "wordCount": 168,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "id-ai-blog-r2",
+      "adversarial": "none",
+      "text": "Di era digital yang serba cepat, setiap tim perlu menyelami berbagai aspek teknologi agar tetap relevan. Penting untuk diingat bahwa transformasi bukan sekadar soal alat, melainkan budaya kerja yang mendukungnya. Dalam konteks ini, platform yang tangguh memainkan peran penting dalam membuka peluang baru dan mendorong pertumbuhan berkelanjutan.\n\nPada gilirannya, organisasi yang berani beradaptasi akan mampu menjawab tantangan zaman dengan lebih baik. Seiring berjalannya waktu, pendekatan holistik menjadi kunci keberhasilan: tim yang solid tidak terlepas dari kebiasaan mengukur hasil, bukan sekadar merayakan proses. Tidak dapat dipungkiri bahwa langkah konkret hari ini menentukan hasil di masa depan.\n\nAkhir kata, jangan ragu untuk mulai dari hal kecil. Pilih satu metrik, uji satu perubahan, lalu tinjau hasilnya secara komprehensif. Dengan demikian, perjalanan menuju perbaikan bukan lagi wacana, melainkan rangkaian keputusan yang dapat ditelusuri. Semoga bermanfaat untuk pekerjaan berikutnya.\n\nSelain itu, dokumentasikan alasan setiap perubahan agar tim berikutnya tidak mengulang kesalahan yang sama. Pendekatan yang konsisten akan memudahkan evaluasi, sekaligus menjaga kualitas hasil di tengah jadwal yang padat dan kebutuhan yang terus bergeser."
+    },
+    {
+      "id": "id-ai-email-r2",
+      "file": "ai/id/id-ai-email-r2.txt",
+      "lang": "id",
+      "label": "ai",
+      "genre": "email-chat",
+      "split": "dev",
+      "wordCount": 158,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "id-ai-email-r2",
+      "adversarial": "none",
+      "text": "Subjek: Update singkat rollout\n\nHalo tim,\n\nSemoga pesan ini menemukan Anda dalam keadaan baik. Dalam upaya menjaga momentum, saya ingin berbagi status rilis. Migrasi ini bagaikan pisau bermata dua: latency membaik, tetapi muncul berbagai aspek baru pada jalur retry yang perlu diperiksa.\n\nUntuk itu, berikut rencananya. Pertama, konfigurasi dibekukan sampai Jumat. Kedua, engineer piket akan memastikan stabilitas dengan meninjau dua kegagalan yang paling sering muncul. Ketiga, tim akan mengambil langkah strategis: menghapus antrean lama alih-alih menambal ulang.\n\nPada gilirannya, keputusan ini perlu dukungan semua pihak. Para pemangku kepentingan dipersilakan memberi masukan sebelum rapat Kamis. Jangan ragu untuk membalas surel ini bila ada kendala; semoga bermanfaat.\n\nSalam,\nRina\n\nSebagai catatan tambahan, runbook terbaru sudah dilampirkan di tiket. Mohon dibaca sebelum rapat agar diskusi tidak melebar ke hal teknis yang sebenarnya sudah terdokumentasi. Jika ada pertanyaan, silakan hubungi pemilik layanan langsung melalui kanal dukungan. Kami akan menindaklanjuti setiap masukan pada sesi berikutnya dan mencatat keputusan akhir di dokumen yang sama.\n"
+    },
+    {
+      "id": "id-ai-marketing-r2",
+      "file": "ai/id/id-ai-marketing-r2.txt",
+      "lang": "id",
+      "label": "ai",
+      "genre": "marketing",
+      "split": "dev",
+      "wordCount": 167,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "id-ai-marketing-r2",
+      "adversarial": "none",
+      "text": "Buka masa depan otomasi alur kerja dengan platform terbaik di kelasnya! Di dunia yang semakin cepat, tim layak mendapat pengalaman yang mulus, tangguh, dan memberdayakan.\n\nMesin kami yang inovatif memanfaatkan berbagai aspek data untuk memberikan hasil yang optimal. Mulai dari startup hingga perusahaan besar, pendekatan holistik kami membuka peluang baru dan mendorong pertumbuhan berkelanjutan. Berpikir di luar kotak, ambil langkah konkret, dan tinggalkan pekerjaan yang hanya menambah beban: inilah solusi inovatif yang sesungguhnya.\n\nNamun tidak sampai di situ. Dengan wawasan generasi berikutnya, Anda dapat menjawab tantangan operasional modern tanpa menambah kerumitan. Ini bukan sekadar dasbor, melainkan perjalanan menuju kejelasan. Bahwa itu dikatakan, kami tetap sederhana: hubungkan sistem Anda, pilih tujuan, lalu biarkan platform bekerja.\n\nSiap meningkatkan alur kerja Anda? Jangan ragu untuk bergabung dengan berbagai tim yang sudah membangun masa depan. Masa depan terlihat cerah, dan perjalanan Anda dimulai hari ini. Semoga bermanfaat!\n\nBergabunglah sekarang dan rasakan perbedaannya: sederhana saat dipakai, kuat saat dibutuhkan. Tim kami siap membantu perjalanan Anda dari langkah pertama hingga hasil yang terukur."
+    },
+    {
+      "id": "id-ai-tech-r2",
+      "file": "ai/id/id-ai-tech-r2.md",
+      "lang": "id",
+      "label": "ai",
+      "genre": "technical-doc",
+      "split": "dev",
+      "wordCount": 155,
+      "provenance": "author-written: assistant-generated synthetic example, 2026-12-18",
+      "license": "MIT (project contribution)",
+      "retrievedDate": "2026-12-18",
+      "generator": "HCNSEC (Hermes agent, assistant-authored; prompt is a post-hoc task description)",
+      "promptId": "id-ai-tech-r2",
+      "adversarial": "none",
+      "text": "# Panduan Optimalisasi Deployment\n\nDalam konteks ini, kita akan membahas beberapa strategi yang dapat meningkatkan alur rilis. Di lanskap yang terus berkembang, sangat krusial untuk memanfaatkan otomasi yang tepat tanpa melupakan pendekatan holistik.\n\n## Mengapa Ini Penting\n\nPada dasarnya, yang terpenting adalah kecepatan sekaligus keamanan. Pipeline yang mulus memberdayakan tim untuk merilis dengan percaya diri, sementara strategi rollback yang matang menjadi bukti nyata kematangan operasional. Selain itu, observabilitas melakukan hal yang sama: ia menunjukkan hambatan yang sering tersembunyi di balik berbagai aspek dasbor.\n\n## Langkah Konkret\n\n- Mulai dari hal sederhana: cache dependensi dan pecah shard pengujian.\n- Berpikir kreatif saat merancang gate canary, tetapi jaga jalur rollback tetap membosankan.\n- Dengan demikian, fokuskan satu metrik per tahap agar hasil tidak menipu.\n\n## Kesimpulan\n\nHarus diakui bahwa tidak ada pipeline yang sempurna. Seiring berjalannya waktu, tim yang meninjau data secara komprehensif akan menemukan perbaikan yang benar-benar berdampak. Pada akhirnya, perlakukan deployment sebagai produk, bukan seremoni.\n"
     },
     {
       "id": "id-art-command-line-2020",
@@ -1481,6 +2097,38 @@
     }
   ],
   "devPrompts": {
+    "en-ai-blog-r2": {
+      "text": "Write a 150-200 word blog opinion piece about engineering culture and tooling, deliberately in a heavy AI stock-phrase voice.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "en-ai-email-r2": {
+      "text": "Write a short team email updating a rollout, with filler transitions and clichés.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "en-ai-marketing-r2": {
+      "text": "Write marketing copy for a workflow automation platform using hype clichés.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "en-ai-tech-r2": {
+      "text": "Write a markdown technical post about optimizing a deployment pipeline in a promotional AI voice.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "id-ai-blog-r2": {
+      "text": "Tulis opini blog 150-200 kata tentang budaya kerja dan perkakas tim dengan gaya bahasa AI yang penuh frasa klise.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "id-ai-email-r2": {
+      "text": "Tulis surel singkat ke tim berisi pembaruan rollout dengan transisi pengisi dan klise.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "id-ai-marketing-r2": {
+      "text": "Tulis copy pemasaran platform otomasi alur kerja dengan klise hype.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
+    "id-ai-tech-r2": {
+      "text": "Tulis artikel teknis markdown tentang optimalisasi pipeline deployment dengan nada promosi ala AI.",
+      "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."
+    },
     "t1-ai-seed-01": {
       "text": "Write a professional email proposing a four-week trial of a shared meeting agenda for a small remote team. Explain how to assess the trial without inventing measured outcomes.",
       "note": "Prompt specified by the assistant for this synthetic seed; not a captured external model request."

@@ -1,14 +1,38 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const runAnalyzer = (args, input) => spawnSync(process.execPath, [path.join(root, 'scripts', 'analyze.mjs'), ...args], { input, encoding: 'utf8' });
 const readme = readFileSync(path.join(root, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+
+function rulesTable() {
+  const packs = readdirSync(path.join(root, 'rules'))
+    .filter((name) => /^[a-z]{2}-slop\.json$/u.test(name))
+    .map((name) => JSON.parse(readFileSync(path.join(root, 'rules', name), 'utf8')))
+    .sort((left, right) => (left.language < right.language ? -1 : left.language > right.language ? 1 : 0));
+  const rows = packs.map((pack) => `| ${pack.language} | ${pack.patterns.length} |`);
+  return ['| Pack | Rules |', '|---|---:|', ...rows, `| **Total** | **${packs.reduce((sum, pack) => sum + pack.patterns.length, 0)}** |`].join('\n');
+}
+
+if (process.argv.includes('--write')) {
+  const file = path.join(root, 'README.md');
+  const raw = readFileSync(file, 'utf8');
+  const newline = raw.includes('\r\n') ? '\r\n' : '\n';
+  const block = /(<!-- BEGIN:generated:rules-table -->)[\s\S]*?(<!-- END:generated:rules-table -->)/u;
+  if (!block.test(raw)) throw new Error('README rules-table markers missing');
+  writeFileSync(file, raw.replace(block, `$1${newline}${rulesTable().split('\n').join(newline)}${newline}$2`));
+  console.log('docs snapshot: rules table regenerated');
+  process.exit(0);
+}
+
 const markers = [...readme.matchAll(/<!--\s*(BEGIN|END):generated:([^\s>]+)\s*-->/gu)].map((match) => `${match[1]}:${match[2]}`).sort();
-assert.deepEqual(markers, ['BEGIN:id-after', 'BEGIN:id-before', 'BEGIN:json-example', 'END:id-after', 'END:id-before', 'END:json-example'], 'unexpected or missing generated marker');
+assert.deepEqual(markers, ['BEGIN:id-after', 'BEGIN:id-before', 'BEGIN:json-example', 'BEGIN:rules-table', 'END:id-after', 'END:id-before', 'END:json-example', 'END:rules-table'], 'unexpected or missing generated marker');
+const rulesBlock = readme.match(/<!-- BEGIN:generated:rules-table -->\n([\s\S]*?)\n<!-- END:generated:rules-table -->/);
+if (!rulesBlock || (readme.match(/<!-- (?:BEGIN|END):generated:rules-table -->/g) ?? []).length !== 2) throw new Error('README rules table block missing or duplicated');
+assert.equal(rulesBlock[1].trim(), rulesTable().trim(), 'README rules table is stale: run node scripts/docs-snapshot.mjs --write');
 const table = readme.split('### Analyzer\n')[1]?.split('### Voice fingerprint\n')[0];
 if (!table) throw new Error('README analyzer reference missing');
 const help = execFileSync(process.execPath, [path.join(root, 'scripts', 'analyze.mjs'), '--help'], { encoding: 'utf8' });

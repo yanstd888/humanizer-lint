@@ -10,10 +10,13 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 - Add a cross-process determinism regression: the same benchmark document is analyzed twice in separate CLI processes and the full JSON reports must be deep-equal, with a static guard against wall-clock or random sources in the analyzer core and utilities.
 - Add a performance guard for 12 KB and 1 MB inputs that prints every measured duration and fails only past twice the nominal 1 s / 5 s budgets.
 - Add the Yarkr badge and an install-with-Yarkr section to the README.
+- Add 17 Indonesian and 15 English curated slop rules (ID058–ID075, EN061–EN077), each with a red-first fixture in `evals/cases`; the README rule-count table is generated from the packs.
+- Extend the development corpus with eight multi-genre synthetic AI documents and regenerate `benchmark/eval-baseline.json`; the AI subset is now 7/7 FAIL in both languages, raising the published TPR Wilson lower bound from 43.9% to 64.6%.
 
 ### Changed
 
 - Rename the `build:demo` script to `build:pages` and document that the demo and consistency suites skip, rather than fail, until the pages are built.
+- Document that sentence statistics run on sanitized text, so a hand count differs from the linter on header-heavy or list-heavy Markdown.
 - Forbid `http.request`, `https.request`, `XMLHttpRequest` and `WebSocket` in production scripts, alongside the existing `fetch` ban.
 - Record the packed-tarball smoke test (both bins run from an empty folder) and the rerun outcomes of the Codex sandbox and Claude Code host cases in `evals/RESULTS.md`; both agent cases remain unverified.
 - Bump GitHub Actions: checkout 7.0.1, setup-node 7.2.0, and CodeQL init/analyze 4.39.6 together so both CodeQL steps keep the same version.

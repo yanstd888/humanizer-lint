@@ -51,7 +51,7 @@ npx skills add yanstd888/humanizer-lint
 
 Run `npm run benchmark` to reproduce the 20 synthetic fixtures (16 multilingual and 4 domain checks) and exploratory source corpus on the local machine.
 
-From a repository checkout, `npm run eval -- --json` runs a **public preliminary development seed**, not a complete benchmark: 54 historical human-source excerpts and six assistant-authored AI examples. The English subset has 21/28 human FAIL and 3/3 AI FAIL; Indonesian has 22/26 human FAIL and 3/3 AI FAIL. The Wilson 95% intervals are 56.6%–87.3% and 43.9%–100% for English FPR and TPR, and 66.5%–93.8% and 43.9%–100% for Indonesian FPR and TPR. These non-random samples are not population estimates; there is no held-out test split. Separate private evaluations are not publicly reproducible, and their results are not included here.
+From a repository checkout, `npm run eval -- --json` runs a **public preliminary development seed**, not a complete benchmark: 54 historical human-source excerpts and fourteen assistant-authored AI examples. The English subset has 21/28 human FAIL and 7/7 AI FAIL; Indonesian has 22/26 human FAIL and 7/7 AI FAIL. The Wilson 95% intervals are 56.6%–87.3% and 64.6%–100% for English FPR and TPR, and 66.5%–93.8% and 64.6%–100% for Indonesian FPR and TPR. These non-random samples are not population estimates; there is no held-out test split. Separate private evaluations are not publicly reproducible, and their results are not included here.
 
 ## Known limitations
 
@@ -188,6 +188,8 @@ humanizer-fingerprint --help
 ```
 
 No dependency installation is required. `npm test` builds the demo pages before running the demo and consistency suites; to run those suites directly on a fresh clone, run `npm run build:pages` first, otherwise the build-dependent tests are skipped with a message naming that command instead of failing with ENOENT.
+
+After changing `benchmark/corpus`, regenerate the evaluation baseline with `node scripts/eval.mjs --json > benchmark/eval-baseline.json`, then confirm it with `npm run eval -- --check`. The check compares the exact development inputs and metrics against that file, so it fails closed when the corpus or the baseline is stale.
 
 <!-- yarkr:install:start -->
 ## Install with Yarkr
@@ -403,6 +405,8 @@ Statistical rhythm gates require at least eight prose sentences, regardless of w
 
 Before tokenization, the analyzer removes frontmatter, fenced code, headings, tables and unfinished list fragments. It retains complete list prose, link text, blockquotes and paragraph boundaries; inline code and bare URLs become `TOKEN_ENTITY`. This is deterministic sanitization, not a full Markdown or MDX parser; arbitrary HTML blocks and MDX components do not receive special parsing.
 
+Sentence statistics, including `shortSentenceRatio` (sentences of at most six words over all sentences), are computed only on that sanitized text: headings, table rows, fenced code and list items without five words and closing punctuation never reach the denominator, blockquote markers are stripped, each inline code span or bare URL counts as one `TOKEN_ENTITY` word, and abbreviation, decimal and ellipsis protection decides where sentences split. A hand count on the raw Markdown therefore differs from the linter on header-heavy or list-heavy documents; the analyzer's number is the one the delivery gates use.
+
 ## Voice profiles
 
 Generate a profile from one to five samples:
@@ -486,6 +490,42 @@ Changes made after those analysis dates are not covered until the listings are r
 ## Contributing
 
 Contributions should remain deterministic and zero-dependency. Fork the repository, create a focused branch, add a regression test for non-trivial behavior, run `npm test` and `npm pack --dry-run`, and open a pull request explaining the user-visible effect. Releases and matching version tags are created after verification.
+
+### Contributing a rule pack
+
+A pack lives in `rules/<lang>-slop.json` and has three parts: `language`, `editorial` (language-specific hints such as rhetorical hooks, decision openers, replacements and split connectives) and `patterns`. Each pattern entry is one rule:
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable identifier in the `EN001`/`ID001` style; never reused. |
+| `type` | Violation family, e.g. `SLOP_PHRASE`, `DEFINITIONAL_OPENING`, `BORROWED_AUTHORITY`. |
+| `pattern` | JavaScript regular expression source, matched case-insensitively with Unicode; it runs per sentence, so `^` means sentence start. |
+| `fixInstruction` | One sentence telling the writer what to do instead. |
+| `weakAlone` | Optional. Marks a signal that should not fail a document by itself. |
+| `scope`, `maxOccurrences`, `perWords` | Optional. Selection controls for structural rules (`paragraph-start`, `paragraph-frequency`). |
+| `minedPhrase`, `source` | Optional provenance for rules written by `npm run mine-patterns -- --write`. |
+
+`suggestedReplacement` is not stored on the rule: the analyzer looks the matched text up in `editorial.replacements` and otherwise falls back to the default hint for the violation type.
+
+Add the fixture first: a short document at `evals/cases/pack-<lang>-<ID>.md` containing the phrase. `node tests/pack-fixtures-test.mjs` fails while the rule is missing and passes once it is added, which is the red-first proof for every rule. Keep additions to ten or twenty rules per PR: a small curated set that attacks real drafts is worth more than a hundred broad patterns, and no new rule may change a score on the existing corpus.
+
+Rule counts per language (regenerated from the packs, never typed by hand):
+
+<!-- BEGIN:generated:rules-table -->
+| Pack | Rules |
+|---|---:|
+| de | 27 |
+| en | 75 |
+| es | 27 |
+| fr | 27 |
+| id | 74 |
+| ms | 27 |
+| pt | 27 |
+| zh | 28 |
+| **Total** | **312** |
+<!-- END:generated:rules-table -->
+
+Regenerate the table with `node scripts/docs-snapshot.mjs --write`; `npm test` fails when it is stale.
 
 ## Project layout
 

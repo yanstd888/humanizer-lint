@@ -4,7 +4,7 @@
     "rhetoricalHooks": ["here['’]s the kicker:", "want to know the best part\\?", "let that sink in\\.?"],
     "decisionOpeners": ["^we recommend\\b", "^our decision is\\b", "^we chose\\b"],
     "pairedContrasts": [{ "first": "^this\\s+(?:doesn['’]t|does not)\\s+mean\\b", "second": "^it\\s+means\\b" }],
-    "replacements": [{ "pattern": "\\bdelve(?: into)?\\b", "replacement": "examine / explore" }],
+    "replacements": [{ "pattern": "\\bdelve(?: into)?\\b", "replacement": "examine / explore" }, { "pattern": "a myriad of", "replacement": "many" }, { "pattern": "a plethora of", "replacement": "many" }, { "pattern": "shed light on", "replacement": "explain" }, { "pattern": "at the forefront of", "replacement": "leading" }],
     "splitConnectives": ["however", "because", "while"],
     "attributionBypass": "\\b(?:[Aa]ccording to)\\s+(?:(?:Dr|Prof)\\.\\s+)?(?!Dr\\b|Prof\\b)[A-Z][\\p{L}\\p{N}.-]+",
     "fallbackReplacements": {
@@ -74,6 +74,21 @@
     {"id":"EN041","type":"SHALLOW_PARTICIPLE_TAIL","weakAlone":true,"pattern":",[ \\t]+(?:[a-z]+ing[ \\t]+(?:a|the|its|their|this|that)[ \\t]+[a-z]+|(?:showcasing|reflecting|symbolizing)[ \\t]+[a-z]+)","fixInstruction":"Split or rewrite the participial tail as a supported clause."},
     {"id":"EN042","type":"STRUCTURAL_CLICHE","pattern":"\\bnot only[\\s\\S]{0,100}?but also\\b","fixInstruction":"State both claims directly without the binary formula."},
     {"id":"EN043","type":"STRUCTURAL_CLICHE","pattern":"\\bit['’]s not just about[\\s\\S]{0,100}?it['’]s about\\b","fixInstruction":"State the positive claim directly."},
-    {"id":"EN044","type":"EM_DASH_OVERUSE","scope":"paragraph-frequency","pattern":"(?:—|--)","maxOccurrences":1,"perWords":250,"weakAlone":true,"fixInstruction":"Review repeated dashes in context; preserve a consistent author voice."}
+    {"id":"EN044","type":"EM_DASH_OVERUSE","scope":"paragraph-frequency","pattern":"(?:—|--)","maxOccurrences":1,"perWords":250,"weakAlone":true,"fixInstruction":"Review repeated dashes in context; preserve a consistent author voice."},
+    {"id":"EN061","type":"SLOP_PHRASE","pattern":"\\ba myriad of\\b","fixInstruction":"Say how many, or name the items."},
+    {"id":"EN062","type":"SLOP_PHRASE","pattern":"\\ba plethora of\\b","fixInstruction":"Say how many, or name the items."},
+    {"id":"EN063","type":"SLOP_PHRASE","pattern":"\\bthat being said\\b","fixInstruction":"Drop the transition and state the point."},
+    {"id":"EN064","type":"SLOP_PHRASE","pattern":"\\bwith that in mind\\b","fixInstruction":"Connect the next claim to the previous one directly."},
+    {"id":"EN065","type":"SLOP_PHRASE","pattern":"\\bshed light on\\b","fixInstruction":"State what was clarified and how."},
+    {"id":"EN067","type":"SLOP_PHRASE","pattern":"\\ba double[- ]edged sword\\b","fixInstruction":"Name both effects instead of the metaphor."},
+    {"id":"EN068","type":"SLOP_PHRASE","pattern":"\\bthe tip of the iceberg\\b","fixInstruction":"Say what is visible and what remains unknown."},
+    {"id":"EN069","type":"SLOP_PHRASE","pattern":"\\bthink outside the box\\b","fixInstruction":"Describe the unconventional option itself."},
+    {"id":"EN070","type":"SLOP_PHRASE","pattern":"\\blow[- ]hanging fruit\\b","fixInstruction":"Name the easy task and its payoff."},
+    {"id":"EN071","type":"SLOP_PHRASE","pattern":"\\bmove the needle\\b","fixInstruction":"Name the metric and the expected change."},
+    {"id":"EN072","type":"SLOP_PHRASE","pattern":"\\bat the forefront of\\b","fixInstruction":"Name the field and the concrete position."},
+    {"id":"EN074","type":"SLOP_PHRASE","pattern":"\\bworld[- ]class\\b","fixInstruction":"Give the verifiable standard instead of the label."},
+    {"id":"EN075","type":"SLOP_PHRASE","pattern":"\\bin this article,? we(?: will|'ll)\\b","fixInstruction":"Start with the claim or the question, not the tour announcement."},
+    {"id":"EN076","type":"SLOP_PHRASE","pattern":"\\blet['’]s explore\\b","fixInstruction":"Go straight to the subject."},
+    {"id":"EN077","type":"SLOP_PHRASE","pattern":"\\bstay tuned\\b","fixInstruction":"End with the concrete next step or drop the sign-off."}
   ]
 }

@@ -3,7 +3,7 @@
   "editorial": {
     "rhetoricalHooks": ["mengapa demikian\\?", "menarik, bukan\\?"],
     "decisionOpeners": ["^kami merekomendasikan\\b", "^keputusan kami adalah\\b", "^kami memilih\\b"],
-    "replacements": [{ "pattern": "pengimplementasian", "replacement": "penerapan / menerapkan" }, { "pattern": "tidak dapat dipungkiri(?: bahwa)?", "replacement": "state the concrete claim directly" }],
+    "replacements": [{ "pattern": "pengimplementasian", "replacement": "penerapan / menerapkan" }, { "pattern": "tidak dapat dipungkiri(?: bahwa)?", "replacement": "state the concrete claim directly" }, { "pattern": "dalam konteks ini", "replacement": "di sini" }, { "pattern": "pada gilirannya", "replacement": "lalu" }, { "pattern": "para pemangku kepentingan", "replacement": "pihak yang terlibat" }],
     "exclusiveWords": ["tidak", "karena", "bisa", "seperti", "dari", "bahwa"],
     "splitConnectives": ["sehingga", "tetapi", "namun", "karena"],
     "attributionBypass": "\\b(?:[Mm]enurut)\\s+(?:(?:Dr|Prof)\\.\\s+)?(?!Dr\\b|Prof\\b)[A-Z][\\p{L}\\p{N}.-]+"
@@ -66,7 +66,24 @@
     {"id":"ID039","type":"SLOP_PHRASE","pattern":"\\bmembuka peluang baru\\b","fixInstruction":"Sebutkan peluang yang benar-benar tersedia."},
     {"id":"ID040","type":"SLOP_PHRASE","pattern":"\\bmendorong pertumbuhan berkelanjutan\\b","fixInstruction":"Sebutkan mekanisme dan indikator pertumbuhannya."},
     {"id":"ID041","type":"DEFINITIONAL_OPENING","scope":"paragraph-start","pattern":"^[A-ZÀ-ÖØ-Þ][\\p{L}\\p{N}_\\s'\"-]{2,80}\\s+adalah\\s+(?:sebuah|suatu|proses|metode|sistem|cara|langkah|pendekatan)\\b","fixInstruction":"Ganti definisi kaku dengan fungsi, contoh, atau fakta konkret."},
-    {"id":"ID042","type":"DEFINITIONAL_OPENING","scope":"paragraph-start","pattern":"^Dalam (?:konteks|dunia|ranah) [\\p{L}\\p{N}\\s-]+,","fixInstruction":"Mulai langsung dari subjek yang dibahas."}
+    {"id":"ID042","type":"DEFINITIONAL_OPENING","scope":"paragraph-start","pattern":"^Dalam (?:konteks|dunia|ranah) [\\p{L}\\p{N}\\s-]+,","fixInstruction":"Mulai langsung dari subjek yang dibahas."},
+    {"id":"ID058","type":"SLOP_PHRASE","pattern":"\\bdalam konteks ini\\b","fixInstruction":"Sebutkan konteks yang dimaksud secara langsung."},
+    {"id":"ID059","type":"SLOP_PHRASE","pattern":"\\bpada gilirannya\\b","fixInstruction":"Hubungkan sebab dan akibat tanpa transisi kosong."},
+    {"id":"ID060","type":"SLOP_PHRASE","pattern":"\\bmenjadi bukti (?:nyata|konkret)\\b","fixInstruction":"Tunjukkan buktinya, bukan label bukti."},
+    {"id":"ID061","type":"SLOP_PHRASE","pattern":"\\btidak terlepas dari\\b","fixInstruction":"Sebutkan keterkaitan yang konkret atau hapus frasanya."},
+    {"id":"ID062","type":"SLOP_PHRASE","pattern":"\\bseiring berjalannya waktu\\b","fixInstruction":"Sebutkan rentang waktu dan perubahan yang diamati."},
+    {"id":"ID063","type":"SLOP_PHRASE","pattern":"\\bperlu adanya\\b","fixInstruction":"Sebutkan apa yang dibutuhkan dan siapa yang menyediakannya."},
+    {"id":"ID064","type":"SLOP_PHRASE","pattern":"\\bmerupakan salah satu (?:faktor|aspek|elemen) (?:penting|kunci|utama)\\b","fixInstruction":"Sebutkan faktor itu dan cara ia berpengaruh."},
+    {"id":"ID065","type":"SLOP_PHRASE","pattern":"\\bmenjadi tantangan tersendiri\\b","fixInstruction":"Sebutkan tantangan dan pihak yang terdampak."},
+    {"id":"ID066","type":"SLOP_PHRASE","pattern":"\\bsecara komprehensif\\b","fixInstruction":"Sebutkan cakupan yang diperiksa, bukan label menyeluruh."},
+    {"id":"ID068","type":"SLOP_PHRASE","pattern":"\\blangkah konkret\\b","fixInstruction":"Sebutkan langkahnya satu per satu."},
+    {"id":"ID069","type":"SLOP_PHRASE","pattern":"\\bdalam upaya (?:untuk|memastikan|meningkatkan)\\b","fixInstruction":"Mulai dari tujuan atau tindakan langsung."},
+    {"id":"ID070","type":"SLOP_PHRASE","pattern":"\\bpara pemangku kepentingan\\b","fixInstruction":"Sebutkan pihak yang terlibat."},
+    {"id":"ID071","type":"SLOP_PHRASE","pattern":"\\bharus diakui bahwa\\b","fixInstruction":"Nyatakan hal yang diakui tanpa pembuka."},
+    {"id":"ID072","type":"SLOP_PHRASE","pattern":"\\bjangan ragu untuk\\b","fixInstruction":"Beri instruksi langsung atau hapus ajakan sopan ini."},
+    {"id":"ID073","type":"SLOP_PHRASE","pattern":"\\bakhir kata\\b","fixInstruction":"Tutup dengan kesimpulan yang didukung isi."},
+    {"id":"ID074","type":"CHATBOT_RESIDUE","pattern":"\\bsemoga bermanfaat\\b","fixInstruction":"Tutup dengan hasil atau langkah berikutnya."},
+    {"id":"ID075","type":"SLOP_PHRASE","pattern":"\\bsangat krusial\\b","fixInstruction":"Ganti penegasan dengan alasan atau bukti."}
   ],
   "morphology": {
     "nominalizationPattern": "^(?:peng|pen|pem|peny|pe|ke)[a-z]{5,}an$",
