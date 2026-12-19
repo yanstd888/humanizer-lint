@@ -10,7 +10,8 @@ const projectModule = (...segments) => new URL([projectRoot, ...segments].join('
 let root = decodeURIComponent(projectModule().pathname);
 if (/^\/[A-Za-z]:/u.test(root)) root = root.slice(1);
 root = path.resolve(root);
-const hook = path.join(root, 'hooks', 'pre-commit');
+const hook = path.join(root, 'hooks', 'pre-commit.mjs');
+const hookWrapper = path.join(root, 'hooks', 'pre-commit');
 
 const PASS_TEXT = 'It runs locally. Eight lexical packs ship. The browser playground keeps analysis on the client, and the command line reads text from files or standard input.';
 const FAIL_TEXT = 'It is important to note that it runs locally. In conclusion, delve into the tapestry of robust seamless leveraging.';
@@ -22,7 +23,7 @@ async function makeRepo() {
   assert.equal(git(['init', '-q'], dir).status, 0);
   git(['config', 'user.email', 'hook@example.test'], dir);
   git(['config', 'user.name', 'Hook Test'], dir);
-  git(['config', 'core.hooksPath', hook.replace(/\\/g, '/').replace(/\/pre-commit$/u, '')], dir);
+  git(['config', 'core.hooksPath', path.join(root, 'hooks').replace(/\\/gu, '/')], dir);
   return dir;
 }
 
@@ -67,6 +68,21 @@ test('the staged hook honours HUMANIZER_MIN_SCORE', async () => {
     const run = commit(dir, { HUMANIZER_MIN_SCORE: '101' });
     assert.notEqual(run.status, 0);
     assert.match(run.stderr, /score 100 < 101/u);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('the shell entry point runs under POSIX sh', async () => {
+  const dir = await makeRepo();
+  try {
+    await stage(dir, 'draft.md', FAIL_TEXT);
+    const blocked = spawnSync('sh', [hookWrapper], { cwd: dir, encoding: 'utf8' });
+    assert.equal(blocked.status, 1, blocked.stderr);
+    assert.match(blocked.stderr, /humanizer-lint: draft\.md/u);
+    await stage(dir, 'draft.md', PASS_TEXT);
+    const clean = spawnSync('sh', [hookWrapper], { cwd: dir, encoding: 'utf8' });
+    assert.equal(clean.status, 0, clean.stderr);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
