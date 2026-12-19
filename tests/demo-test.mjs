@@ -106,6 +106,15 @@ test('security badges disclose the dated audit snapshot and Socket commit', { sk
   }
 });
 
+test('README security badges match the published audit labels', async () => {
+  const readme = await readFile(projectModule('README.md'), 'utf8');
+  for (const key of ['securitySnyk', 'securitySocket', 'securityAgentTrust']) {
+    const label = I18N.en[key];
+    const url = `https://img.shields.io/badge/${label.replace(': ', '-').replace(/ /gu, '%20')}-`;
+    assert.ok(readme.includes(`![${label}](${url}`), `README badge out of sync with demo label: ${label}`);
+  }
+});
+
 test('sample labels describe references in every interface language', () => {
   const labels = { en: 'Reference samples', id: 'Sampel referensi', es: 'Muestras de referencia', ms: 'Sampel rujukan', fr: 'Exemples de référence', de: 'Referenzbeispiele', pt: 'Amostras de referência', zh: '参考示例' };
   for (const [language, label] of Object.entries(labels)) assert.equal(I18N[language].samplesLabel, label);

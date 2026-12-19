@@ -39,6 +39,11 @@ const help = execFileSync(process.execPath, [path.join(root, 'scripts', 'analyze
 const flags = [...new Set(help.match(/--[a-z][a-z-]+/g))];
 const documentedFlags = new Set([...table.matchAll(/^\| `(--[a-z][a-z-]+)(?=[ `])/gm)].map((match) => match[1]));
 for (const flag of flags) if (!documentedFlags.has(flag)) throw new Error(`README analyzer table missing ${flag}`);
+const exampleFlags = new Set([...flags, '--help']);
+for (const line of readme.split('\n')) {
+  if (!/humanizer-lint|analyze\.mjs/u.test(line)) continue;
+  for (const flag of line.match(/--[a-z][a-z-]+/g) ?? []) assert.ok(exampleFlags.has(flag), `README example uses an unknown CLI flag ${flag}: ${line.trim()}`);
+}
 const block = readme.match(/<!-- BEGIN:generated:json-example -->\n([\s\S]*?)\n<!-- END:generated:json-example -->/);
 if (!block || (readme.match(/<!-- (?:BEGIN|END):generated:json-example -->/g) ?? []).length !== 2) throw new Error('README generated JSON block missing or duplicated');
 const example = block[1].match(/^```json\n([\s\S]*?)\n```$/)?.[1];

@@ -19,7 +19,7 @@ A local, zero-dependency prose linter that flags stiff, AI-sounding writing (sto
 [![npm](https://img.shields.io/npm/v/humanizer-lint)](https://www.npmjs.com/package/humanizer-lint)
 [![CI](https://img.shields.io/github/actions/workflow/status/yanstd888/humanizer-lint/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/yanstd888/humanizer-lint/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-126a4a?style=flat-square)](package.json)
-[![Snyk: Pass](https://img.shields.io/badge/Snyk-Pass-126a4a?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/snyk)
+[![Snyk: Warn](https://img.shields.io/badge/Snyk-Warn-yellow?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/snyk)
 [![Socket: Pass](https://img.shields.io/badge/Socket-Pass-126a4a?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/socket)
 [![Agent Trust Hub: Pass](https://img.shields.io/badge/Agent%20Trust%20Hub-Pass-126a4a?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/agent-trust-hub)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-humanizer.aiclub.ai.id-126a4a?style=flat-square)](https://humanizer.aiclub.ai.id/)
@@ -157,16 +157,25 @@ If you are looking for an AI writing detector linter, a ChatGPT tone remover CLI
 
 ## Install
 
-### CLI
+Three paths, pick one:
 
-Run the CLI without a global install, or install it globally:
+1. **Once, no install**: run it with `npx` on a single file or pipe.
+2. **As an agent skill**: install it into a coding agent (Claude Code, Codex, Cursor, ...).
+3. **In a repository**: wire it into CI with the GitHub action or into local commits with the pre-commit hook.
+
+### 1. Once, no install
 
 ```sh
 npx humanizer-lint --file tulisan.md --lang id
+```
+
+Or install the CLI globally:
+
+```sh
 npm install -g humanizer-lint
 ```
 
-### Install as an agent skill
+### 2. As an agent skill
 
 The recommended installation for coding agents is through the skills CLI:
 
@@ -175,6 +184,20 @@ npx skills add yanstd888/humanizer-lint
 ```
 
 The public listing, installation command, and install count are available on [skills.sh](https://skills.sh/yanstd888/humanizer-lint).
+
+### 3. In a repository
+
+GitHub Actions, using the composite action (see [CI and repository automation](#ci-and-repository-automation)):
+
+```yaml
+- uses: yanstd888/humanizer-lint@main
+```
+
+Pre-commit hook, once per clone:
+
+```sh
+git config core.hooksPath hooks
+```
 
 ### Development (from source)
 
@@ -462,7 +485,30 @@ The skills.sh badge links to anonymous skill installation activity; npm download
 
 ## CI and repository automation
 
-The included [CI workflow](.github/workflows/ci.yml) tests supported Node.js versions and package contents. For an example that checks prose in another repository, see [CLI reference: GitHub Actions](references/cli.md#github-actions).
+The included [CI workflow](.github/workflows/ci.yml) tests supported Node.js versions and package contents.
+
+The repository ships an official composite action ([action.yml](action.yml)) that runs the analyzer on the checked-out pull request and annotates findings on the diff. It sets up Node.js, lints `path` (file, directory or glob; default the repository root), and forwards the analyzer exit code, so `min-score` and any `FAIL` status fail the check:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: yanstd888/humanizer-lint@main
+  with:
+    path: .
+```
+
+Optional inputs: `lang` (default `auto`) and `min-score` (0-100; empty keeps the default `FAIL` gate). For a manual workflow that also exports SARIF, see [CLI reference: GitHub Actions](references/cli.md#github-actions).
+
+To lint prose before it is committed, opt in to the bundled pre-commit hook once per clone:
+
+```sh
+git config core.hooksPath hooks
+```
+
+The hook checks staged `.md`, `.mdx` and `.txt` files and blocks the commit on `FAIL`, on error-severity findings, or below `HUMANIZER_MIN_SCORE` (default off):
+
+```sh
+HUMANIZER_MIN_SCORE=90 git commit -m "docs: tighten wording"
+```
 
 ## Security properties
 
