@@ -49,11 +49,47 @@ export function hintReplacements(rules) {
   return values;
 }
 
+function sentenceBounds(text, offset) {
+  let start = 0;
+  for (const match of text.matchAll(/[.!?](?=\s)|\n\n/gu)) {
+    if (match.index + match[0].length <= offset) start = match.index + match[0].length;
+    else break;
+  }
+  const rest = text.slice(offset).search(/[.!?](?:\s|$)|\n\n/u);
+  return { start, end: rest < 0 ? text.length : offset + rest + 1 };
+}
+
+function locateSplit(text, finding) {
+  const anchor = finding.splitSuggestion?.match(/“([^”]+)”/u)?.[1];
+  if (!anchor) return null;
+  const { start, end } = sentenceBounds(text, finding.charOffset?.start ?? 0);
+  const sentence = text.slice(start, end);
+  const middle = sentence.length / 2;
+  const occurrences = [];
+  if (/^[;,]$/u.test(anchor)) {
+    for (let index = sentence.indexOf(anchor); index >= 0; index = sentence.indexOf(anchor, index + 1)) occurrences.push(index);
+  } else {
+    const escaped = anchor.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+    for (const match of sentence.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu'))) occurrences.push(match.index);
+  }
+  if (!occurrences.length) return null;
+  const index = occurrences.sort((left, right) => Math.abs(left - middle) - Math.abs(right - middle))[0];
+  if (anchor === ',') return { reason: 'split-comma' };
+  const absolute = start + index;
+  if (/^[;,]$/u.test(anchor)) {
+    const end = /\s/u.test(text[absolute + 1] ?? '') ? absolute + 2 : absolute + 1;
+    return { start: absolute, end, anchor, replacement: '. ', kind: 'split' };
+  }
+  const splitStart = /\s/u.test(text[absolute - 1] ?? '') ? absolute - 1 : absolute;
+  return { start: splitStart, end: absolute + anchor.length, anchor, replacement: `. ${anchor[0].toUpperCase()}${anchor.slice(1)}`, kind: 'split' };
+}
+
 export function planFixes(text, result, { rules } = {}) {
   const hints = hintReplacements(rules);
   const ranges = protectedRanges(text);
   const skipped = [];
-  const candidates = [];
+  const changes = [];
+  const proposed = new Set();
   for (const finding of result.suppressed ?? []) skipped.push({ ...findingSummary(finding), reason: 'exempt' });
   for (const finding of result.violations ?? []) {
     const summary = findingSummary(finding);
@@ -64,19 +100,32 @@ export function planFixes(text, result, { rules } = {}) {
     const end = finding.charOffset?.end;
     if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || text.slice(start, end) !== finding.match) { skipped.push({ ...summary, reason: 'stale-offset' }); continue; }
     if (ranges.some((range) => start < range.end && end > range.start)) { skipped.push({ ...summary, reason: 'protected-region' }); continue; }
-    candidates.push({ ...summary, start, end, replacement: finding.suggestedReplacement });
+    proposed.add(`${summary.ruleId}:${start}`);
+    changes.push({ ...summary, start, end, replacement: finding.suggestedReplacement, kind: 'replacement' });
   }
-  candidates.sort((left, right) => right.start - left.start || right.end - left.end);
+  for (const finding of result.violations ?? []) {
+    if (!finding.splitSuggestion) continue;
+    const summary = findingSummary(finding);
+    if (finding.sourceScope !== 'match') continue;
+    if (proposed.has(`${summary.ruleId}:${finding.charOffset?.start}`)) continue;
+    if (finding.charOffset && text.slice(finding.charOffset.start, finding.charOffset.end) !== finding.match) { skipped.push({ ...summary, reason: 'stale-offset' }); continue; }
+    const split = locateSplit(text, finding);
+    if (!split) { skipped.push({ ...summary, reason: 'split-anchor-missing' }); continue; }
+    if (split.reason) { skipped.push({ ...summary, reason: split.reason }); continue; }
+    if (ranges.some((range) => split.start < range.end && split.end > range.start)) { skipped.push({ ...summary, reason: 'protected-region' }); continue; }
+    changes.push({ ...summary, ...split });
+  }
+  changes.sort((left, right) => right.start - left.start || right.end - left.end);
   const accepted = [];
-  for (const candidate of candidates) {
-    if (accepted.some((other) => candidate.start < other.end && candidate.end > other.start)) { skipped.push({ ...candidate, reason: 'overlap' }); continue; }
-    accepted.push(candidate);
+  for (const change of changes) {
+    if (accepted.some((other) => change.start < other.end && change.end > other.start)) { skipped.push({ ...change, reason: 'overlap' }); continue; }
+    accepted.push(change);
   }
   let fixed = text;
   for (const change of accepted) fixed = fixed.slice(0, change.start) + change.replacement + fixed.slice(change.end);
-  const order = (left, right) => (left.charOffset?.start ?? -1) - (right.charOffset?.start ?? -1);
+  const order = (left, right) => (left.start ?? 0) - (right.start ?? 0);
   return {
-    applied: accepted.map((change) => ({ ...change, preview: preview(change.match, change.replacement) })).sort(order),
+    applied: accepted.map((change) => ({ ...change, preview: preview(change.kind === 'split' ? change.anchor : change.match, change.replacement) })).sort(order),
     skipped: skipped.sort((left, right) => (left.charOffset?.start ?? -1) - (right.charOffset?.start ?? -1)),
     text: fixed,
     changed: accepted.length > 0,

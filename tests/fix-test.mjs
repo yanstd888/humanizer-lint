@@ -171,6 +171,39 @@ test('one failing file does not stop the others', async () => {
   });
 });
 
+test('split suggestions apply as a second safe action', () => {
+  const text = 'The robust system handles retries, however the team still reviews every failure because silent recovery hides the real cause.';
+  const plan = planFixes(text, analyzeEn(text), { rules: enPack });
+  const split = plan.applied.find((change) => change.kind === 'split');
+  assert.ok(split, JSON.stringify(plan.applied));
+  assert.equal(split.anchor, 'because');
+  assert.match(plan.text, /failure\. Because silent recovery/u);
+});
+
+test('a short sentence without a split suggestion is untouched', () => {
+  const text = 'The robust cache is fast.';
+  const plan = planFixes(text, analyzeEn(text), { rules: enPack });
+  assert.equal(plan.changed, false);
+  assert.equal(plan.text, text);
+});
+
+test('two splits and one replacement keep offsets consistent', () => {
+  const text = 'We delve into it. The robust system handles retries, however the team still reviews every failure because silent recovery hides the cause. Another robust path keeps logs, however the queue drains slowly because retries pile up during outages.';
+  const plan = planFixes(text, analyzeEn(text), { rules: enPack });
+  assert.deepEqual(plan.applied.map((change) => change.kind), ['replacement', 'split', 'split']);
+  assert.match(plan.text, /examine \/ explore/u);
+  assert.equal((plan.text.match(/\. (?:Because|However)/gu) ?? []).length, 2);
+});
+
+test('a comma split suggestion is skipped conservatively', () => {
+  const text = 'A widget, b c d e f g h i j k l m n o p q r s t u v.';
+  const hint = 'Replace the stock phrase with the specific fact or action.';
+  const synthetic = { type: 'SLOP_PHRASE', ruleId: 'T001', match: 'widget', charOffset: { start: 2, end: 8 }, sourceScope: 'match', suggestedReplacement: hint, splitSuggestion: 'Consider splitting near “,” if both resulting sentences remain complete.' };
+  const plan = planFixes(text, report(50, [synthetic]), { rules: enPack });
+  assert.equal(plan.changed, false);
+  assert.ok(plan.skipped.some((entry) => entry.reason === 'split-comma'));
+});
+
 test('one --loop process matches three manual analyze processes and runs faster', async () => {
   await withTempDir(async (directory) => {
     const file = path.join(directory, 'draft.txt');
