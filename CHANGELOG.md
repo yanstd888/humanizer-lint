@@ -13,6 +13,8 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 - Add 17 Indonesian and 15 English curated slop rules (ID058–ID075, EN061–EN077), each with a red-first fixture in `evals/cases`; the README rule-count table is generated from the packs.
 - Extend the development corpus with eight multi-genre synthetic AI documents and regenerate `benchmark/eval-baseline.json`; the AI subset is now 7/7 FAIL in both languages, raising the published TPR Wilson lower bound from 43.9% to 64.6%.
 - Add `--fix` and `--loop`: mechanical fixes for literal `match`-scope replacements only, gated by stale-offset, overlap, exemption, protected-region and preserve-check checks; dry-run by default, atomic writes with `--fix-write`, and a one-process analyze-fix-reanalyze cycle capped at three iterations.
+- Ship an official composite GitHub Action (`action.yml`) that runs the analyzer on a pull request with `--format github` line annotations, forwards the linter exit code, and takes `path`, `lang` and `min-score` inputs; `tests/action-test.mjs` validates the schema and the exit-code mapping.
+- Add an opt-in pre-commit hook (`hooks/pre-commit`, enabled once with `git config core.hooksPath hooks`) that lints staged `.md`/`.mdx`/`.txt` files and blocks the commit on `FAIL`, on error-severity findings, or below `HUMANIZER_MIN_SCORE`; `tests/hook-test.mjs` stages temporary repositories.
 
 ### Changed
 
@@ -21,6 +23,8 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 - Forbid `http.request`, `https.request`, `XMLHttpRequest` and `WebSocket` in production scripts, alongside the existing `fetch` ban.
 - Record the packed-tarball smoke test (both bins run from an empty folder) and the rerun outcomes of the Codex sandbox and Claude Code host cases in `evals/RESULTS.md`; both agent cases remain unverified.
 - Bump GitHub Actions: checkout 7.0.1, setup-node 7.2.0, and CodeQL init/analyze 4.39.6 together so both CodeQL steps keep the same version.
+- Rewrite the README onboarding into three adoption paths (npx, agent skill, repository action or hook) and extend `docs-snapshot` to check that every CLI flag used in README examples exists in `--help`.
+- Sync the Snyk badge with the dated audit (WARN, medium risk) and add a test that the README security badges match the demo labels.
 
 ### Fixed
 
