@@ -40,6 +40,7 @@ await import(projectModule('tests', 'determinism-test.mjs'));
 await import(projectModule('tests', 'perf-guard-test.mjs'));
 await import(projectModule('tests', 'pack-fixtures-test.mjs'));
 await import(projectModule('tests', 'fix-test.mjs'));
+await import(projectModule('tests', 'calibration-test.mjs'));
 
 let rootPath = decodeURIComponent(projectModule().pathname);
 if (/^\/[A-Za-z]:/.test(rootPath)) rootPath = rootPath.slice(1);
